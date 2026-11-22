@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }: {
   age.rekey = {
     hostPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF9ktPcKS8ma2/F2OgmJvQez+tItcIAHEnNmkWhnUQob root@maliwan";
     agePlugins = [ pkgs.age-plugin-fido2-hmac ];
@@ -91,6 +91,10 @@
 
   # Firmware updates (BIOS, EC, dock) via LVFS
   services.fwupd.enable = true;
+
+  # The zone follows the location, which geoclue looks up from the Wi-Fi networks in range
+  time.timeZone = lib.mkForce null;
+  services.automatic-timezoned.enable = true;
 
   # Connectivity
   networking = {
