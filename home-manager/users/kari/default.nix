@@ -25,6 +25,11 @@ in
       path = "/etc/iwd/Pixel_1253.psk";
       mode = "0600";
     };
+    "iwd-telia-e8911b" = {
+      rekeyFile = ./secrets/iwd-telia-e8911b.age;
+      path = "/etc/iwd/Telia-E8911B.psk";
+      mode = "0600";
+    };
     "ed25519-sk-yubikey" = {
       rekeyFile = ./secrets/ed25519-sk-yubikey.age;
       path = "/home/${user}/.ssh/id_ed25519_sk_yubikey";

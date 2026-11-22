@@ -22,6 +22,11 @@
     path = "/var/lib/bluetooth/48:45:E6:14:DB:E2/CC:47:F4:B7:4B:B1/info";
     symlink = false;
   };
+  age.secrets.bt-mx-keys = {
+    rekeyFile = ./secrets/bt-mx-keys.age;
+    path = "/var/lib/bluetooth/48:45:E6:14:DB:E2/CA:06:84:58:B0:8D/info";
+    symlink = false;
+  };
 
   imports = [
     ../.config/hw/bluetooth.nix
