@@ -16,9 +16,9 @@ Default: the current uncommitted diff; if the tree is clean, the unpushed commit
 - [ ] A specific fix/feature (ask which)
 - [ ] An implementation plan
 
-## 2. Apply the Lens Panel (mode = review)
+## 2. Apply the Lens Panel (mode = review; planning for a plan file)
 
-Read each lens file (`~/.claude/tt/lenses/<name>.md`) for the dimensions it owns, then apply them in this order. Each lens filters what the next inspects.
+Apply the lenses that have a surface in the artefact, in this order, reading from each file (`~/.claude/tt/lenses/<name>.md`) only the section you need. Each lens filters what the next inspects.
 
 1. **`scope`** — cull gold-plating, premature abstraction, dead code, speculative configurability first.
 2. **`architecture`** — module boundaries, dependency direction, data flow, layering.
@@ -29,7 +29,7 @@ Read each lens file (`~/.claude/tt/lenses/<name>.md`) for the dimensions it owns
 7. **`quality`** — duplication, naming, idiom, separation of concerns within module boundaries.
 8. **`testing`** — coverage of critical paths, edge cases, testability.
 9. **`ux`** — only if the change has a surface (CLI / API / config / GUI / TUI / library).
-10. **`ui`** — only if the change has a graphical surface.
+10. **`ui`** — only if the change has a visual surface (GUI, web, TUI, chart).
 11. **`documentation`** — README, tutorials, how-tos, reference, changelog, runbooks, ADRs.
 12. **`prose`** — only if human-facing text changes: docs, changelog, messages shown to users.
 13. **`style`** — formatting, naming consistency, comment discipline, ordering. *(Runs last; only one lens can be last.)*

@@ -8,7 +8,7 @@ You are taking finished work to a pushable commit in one pass. This orchestrates
 ## Discipline
 1. **One review pass.** `/tt:review` runs once. `/tt:finish` reuses its result and does not review again.
 2. **No full test suite.** Run only tests that cover the changed code. CI owns the suite.
-3. **Fix, don't hand off.** Address every finding at Medium or above in this pass. A behavioural fix follows the repro-test rule: a test that fails for the stated reason, then the fix. Only a structural redesign stops the run.
+3. **Fix, don't hand off.** Address every finding at Medium or above in this pass. A behavioural fix follows the repro-test rule: a test that fails for the stated reason, then the fix. Only a finding with review's "Structural fix" disposition stops the run.
 4. **Zero tolerance for regressions and breaking changes.** An unaccepted break blocks the commit.
 5. **Never push.** The user pushes.
 
@@ -22,7 +22,7 @@ If a plan file covers this work (a file in `docs/plans/` whose slug matches the 
 Run `/tt:review` on the diff, without its checks step (tests run once, in §4). Apply its dispositions and fix findings per Discipline 3. Low and Nit findings: fix when it is a one-line change, else list them.
 
 ## 4. Sign-off
-Run `/tt:finish` gates 2 to 4 (docs current, tests prove it, no breaking changes or regressions). Gate 5 is satisfied by §3. A blocked gate that this pass can fix gets fixed, then the gate re-runs once. A gate still blocked stops the run with the blocker named.
+Run `/tt:finish` gates 2 to 4 (docs current, tests prove it, no breaking changes or regressions). Gate 5 is satisfied by §3. Then emit its §6 promise. A blocked gate that this pass can fix gets fixed, then the gate re-runs once. A gate still blocked stops the run with the blocker named.
 
 ## 5. Commit
 Run `/tt:act:commit`. An unaccepted breaking change, or a gate still blocked, means no commit.

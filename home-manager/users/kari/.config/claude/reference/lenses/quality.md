@@ -57,8 +57,6 @@ Smells are heuristics that point at a likely refactoring; not all smells are pro
 - A function whose name describes the steps inside it rather than what it returns.
 - A test that fails when an unrelated module changes.
 - A bug fix that required understanding three modules deeply.
-- Comments that contradict the code (one or the other is wrong).
-- `TODO` or `FIXME` markers with no owner, no ticket, no date.
 - A class with two distinct sets of methods used by two distinct callers.
 - A parameter named `flag` / `mode` / `kind` that controls major branching.
 - An exception type that says nothing more than the message string already says.
@@ -114,7 +112,8 @@ For each finding:
 - **Defect** — what is wrong with the implementation.
 - **Refactor** — concrete behaviour-preserving change (Rename / Extract / Inline / Move / Replace Primitive with Object / etc.).
 - **Hat** — *tidying* (structural, behaviour-preserving) or *behavioural*. Never blend.
-- **Behavioural invariance** — note that tests still pass / which test guards it.
+- **Behavioural invariance** — which test guards it, or `no test`.
+- **Severity** — Blocker / High / Medium / Low / Nit.
 - **Confidence** — High / Medium / Low.
 
 ## Mode Awareness

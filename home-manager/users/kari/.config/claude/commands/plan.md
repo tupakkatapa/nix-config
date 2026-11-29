@@ -17,7 +17,7 @@ Derive the subject from context — default: the work under discussion. Only if 
 - [ ] A migration or breaking change (ask source/target, callers affected)
 - [ ] An architectural change without a specific feature (ask what problem motivates it)
 
-Capture: success criteria, constraints, non-goals, deadlines, stakeholders. A plan without success criteria is wishful thinking. For each criterion name what, other than you or the user, shows it is met: a test, a reproduction, a measurement, a reviewer.
+Capture: success criteria, constraints, non-goals. A plan without success criteria is wishful thinking. For each criterion name what, other than you or the user, shows it is met: a test, a reproduction, a measurement, a reviewer.
 
 **Open decisions do not stall the plan.** List every question whose answer changes the plan in one table, each with the default you chose and why, then proceed on the defaults. The user changes the ones they disagree with.
 
@@ -53,7 +53,7 @@ Typically relevant:
 - **`quality`** — duplication, naming, separation within the module being touched.
 - **`compatibility`** — when the work touches a public surface or stored data: what existing callers, clients and data must keep working, and the migration shape.
 - **`ux`** — only if the change has a surface (CLI flag, API field, config knob, GUI control).
-- **`ui`** — only if the change has a graphical surface.
+- **`ui`** — only if the change has a visual surface (GUI, web, TUI, chart).
 - **`documentation`** — what tutorials/how-tos/reference/explanation or changelog/ADR entries this implies.
 
 ## 5. Write the Plan
@@ -70,10 +70,10 @@ Always produce the plan as a markdown file. Default path: `docs/plans/YYYY-MM-DD
 - **Rollout** — migration, feature flags, deprecation timeline if applicable.
 
 ## 6. Present for Approval
-If Plan Mode is already active in the conversation, exit it with the plan summary (`ExitPlanMode`) and the path to the written file. Otherwise present the plan inline alongside the file path. Do not call `EnterPlanMode` unilaterally — the user controls whether the conversation runs in Plan Mode.
+Present the plan with its file path, per the global Principle "Plan Mode is user-initiated".
 
 On change requests, revise the file and re-present. Do not begin implementation from this agenda.
 
 ## 7. Next
 - Design-sensitive plan → `/tt:review` with the plan file as the artefact, and `/tt:edge-cases`; fold the findings into the plan file.
-- Approved → `/tt:impl` with the plan file. For work that needs its own branch first: `/tt:start`.
+- Approved → `/tt:impl` with the plan file. For work that needs its own branch first: `/tt:act:branch`.

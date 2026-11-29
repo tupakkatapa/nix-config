@@ -25,7 +25,7 @@ If the project's pre-commit hooks have not run on this diff in this session, run
 - Only add extended body or `Co-Authored-By` if the repo convention includes them
 
 ## 4. Commit
-- Stage only relevant changes—never stage temporary, debug, or unrelated files
+- Stage by named path, only changes this session made or the user named; never temporary or debug files. When other paths are already staged, commit yours only (`git commit -- <paths>`)
 - Run the commit (new or amend as determined above)
 - **Never use `--no-verify` or `SKIP=` under any circumstances**
 - **Never push—leave that to the user**

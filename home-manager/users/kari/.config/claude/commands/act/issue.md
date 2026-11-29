@@ -47,7 +47,7 @@ Estimate against this scale (the `estimate` number):
 | `8` | Large | Multi-day — consider splitting |
 | `16` | Too big | **Split into smaller issues.** Estimate priority and estimate of each split with care, and set them. |
 
-For `8`, recommend a split. For `16`, **do not file as one issue** — propose the split, then file the pieces (each with its own priority + estimate, chosen carefully).
+For `8`, file it and recommend a split in the report. For `16`, **do not file as one issue** — split it and file the pieces (each with its own priority + estimate).
 
 ## 5. Write the Title
 
@@ -56,7 +56,7 @@ For `8`, recommend a split. For `16`, **do not file as one issue** — propose t
 - A few words — fits in a list without wrapping. No ticket-speak, no trailing period.
 - Lead with a lowercase `area:` prefix (e.g. `<component>: <what changes>`). **Reuse the team's existing area tokens** — skim current issue titles first; only coin a new token when nothing fits.
 - Imperative or noun phrase. Says *what changes*, not how.
-- **Bugs: symptom first, fix second** — `<area>: <observed symptom> — <fix>`, not `<area>: refactor <thing>`. A title that reads like a refactor hides that something is broken.
+- **Bugs: name the symptom** — `<area>: <observed symptom>`, not `<area>: refactor <thing>`. A title that reads like a refactor hides that something is broken.
 - A reader skimming the cycle board must grasp the subject from the title alone — the description fills in detail.
 
 ## 6. Write the Description

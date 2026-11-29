@@ -47,11 +47,11 @@ Diagnostic prompts; cite location and evidence:
 - *Inverted dependency* — lower layers (domain) depend on higher layers (UI, transport).
 - *God module* — single unit doing parsing, business logic, IO, and presentation.
 - *Anaemic module* — types holding data with all behaviour in an external `Service` or `Manager`.
-- *Pass-through methods* — a method that exists only to forward to another, with no transformation. (Ousterhout.)
+- *Pass-through methods* — a method that exists only to forward to another, with no transformation. (Ousterhout.) Inside one module: defer to `quality`.
 - *Configuration as architecture* — knobs and feature flags shaping behaviour where a structural choice would do.
 
 ## Dimensions
-For each, frame questions, not verdicts. Cite location and evidence.
+For each, cite location and evidence.
 
 ### Modules and Boundaries
 - For each module, what design decision does it hide? (Parnas's test.) If none, the module is misshapen.
@@ -81,7 +81,7 @@ For each, frame questions, not verdicts. Cite location and evidence.
 - Which joins are transactional and must stay so? Do service boundaries cross any of them?
 - Where does failure naturally surface, and where is it absorbed?
 
-### Architecture Characteristics (Hard Parts)
+### Architecture Characteristics (Hard Parts; when the design states priorities)
 - Of the standard set (availability, performance, scalability, evolvability, testability, deployability, observability, security): which three are explicitly prioritised? Are they the right three for this workload?
 - Where is performance trading against evolvability, or scalability against simplicity? Is the trade chosen deliberately?
 - For each prioritised characteristic, which fitness function gives an objective pass or fail? (Ford et al, ch. 2.)
@@ -96,6 +96,7 @@ For each finding:
 - **Proposed shape** — one paragraph max; the corrected structure, no implementation code.
 - **Move list** — files/symbols/services to relocate, rename, split, or merge.
 - **Blast radius** — callers, tests, persisted data, deployments affected.
+- **Severity** — Blocker / High / Medium / Low / Nit.
 - **Confidence** — High / Medium / Low.
 
 ## Mode Awareness

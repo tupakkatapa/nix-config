@@ -40,7 +40,6 @@ A common mistake is collapsing study/work or practical/theoretical into a single
 - Code examples don't compile, don't match the current API, or have never been run.
 - The runbook references a dashboard that no longer exists.
 - The CHANGELOG is auto-generated git log, useless to a consumer.
-- Internal jargon used without definition; first occurrence not linked or footnoted.
 - Documentation exists somewhere — a wiki, a Notion page, a Slack pin — that nobody can find from the code.
 
 ## Dimensions
@@ -95,6 +94,7 @@ For each finding:
 - **Defect** — what is wrong with the document for its mode (mode confusion, discoverability, audience mismatch, accuracy, single source, lifecycle, operational, style).
 - **Evidence** — quote, link, broken example, missing section.
 - **Fix** — concrete change (rewrite section as X; split into two documents; add example; correct API signature; link to remediation).
+- **Severity** — Blocker / High / Medium / Low / Nit.
 - **Confidence** — High / Medium / Low.
 
 ## Mode Awareness
@@ -103,4 +103,4 @@ This role describes a lens. The orchestrating agenda decides the mode. See `~/.c
 Default when invoked solo: produce a prioritised findings list; apply fixes that are objectively factual (broken example, wrong signature, dead link) directly; surface subjective rewrites as proposals.
 
 ## Handoff
-Return findings. Coordinate with `ux` on `--help` / API description text, with `architecture` for ADRs of significant structural decisions, with `reliability` for runbooks and postmortems, with `testing` for doctest / runnable-example coverage (principle 6: docs that don't run are docs that don't work), with `prose` for the final sentence pass.
+Return findings. Defer what `--help` / API description text must say to `ux`, with `architecture` for ADRs of significant structural decisions, with `reliability` for runbooks and postmortems, with `testing` for doctest / runnable-example coverage (principle 6: docs that don't run are docs that don't work), with `prose` for the final sentence pass.

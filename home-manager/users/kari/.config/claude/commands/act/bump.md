@@ -30,7 +30,7 @@ A single breaking change forces a major (or minor pre-1.0 by project policy). St
 1. **Changelog content** — run `/tt:act:changelog` to consolidate `## [Unreleased]` into release-ready entries (its format + include/exclude rules apply).
 2. **Promote the heading** — rename `## [Unreleased]` to `## [x.y.z] - YYYY-MM-DD`, then add a fresh empty `## [Unreleased]` above it.
    - **Date = the production-release day**, never the staging day (see `/tt:act:changelog` §4). If the release reaches prod on a later day, use that day; when unsure, ask.
-3. **Version string** — update it in the single source of truth (the file from §1). Update lockfiles/derived metadata only if the project regenerates them on bump.
+3. **Version string** — update it in the single source of truth (the file from §1). Update a lockfile that records the project's own version (`Cargo.lock`, `package-lock.json`) in the same change.
 
 ## 4. Report
 

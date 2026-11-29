@@ -91,7 +91,7 @@ The output extension depends on the chosen format — usually `.webm` (VP9 + Opu
 
 ### 7. Transcode to mp4 (default)
 
-For maximum portability — H.264 video, AAC audio, in mp4 container:
+Skip this step when step 6 already produced `.mp4`. Otherwise transcode to H.264 video, AAC audio, in an mp4 container:
 
 ```bash
 nix run nixpkgs#ffmpeg -- \

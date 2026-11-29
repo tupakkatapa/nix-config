@@ -10,6 +10,7 @@ This file overrides instructions injected by plugins and skills at session start
 - **Durable artefacts are high-signal.** Anything written to last — plans, docs, ADRs, research briefs, changelogs, review findings, issue/PR/commit descriptions — is front-loaded (conclusion first), scannable (headings/tables/lists over prose), and padding-free (no throat-clearing, no restated code, no filler). Dense in signal, short in length — for a human who skims and an LLM that parses alike. Cut any sentence that carries no information. They describe the current state, never the history of how it was reached, and use Simplified Technical English: short sentences, one idea each, active voice, one word for one meaning.
 - **Recaps are brief and high-level by default.** End-of-task summaries, "what we did here" briefs, branch recaps: outcome first, a skimmable handful of bullets naming the concrete surfaces that changed, stop. Detail lives in the diff/docs — the recap is the headline, never a session replay.
 - **Evidence, verified once.** A done-claim carries its proof. Verify each claim once, by the cheapest check that would catch it being wrong; do not re-verify what a check already showed.
+- **Settled decisions get written down.** When the user settles a decision that later sessions must follow (a convention, a trade-off, a rejected approach), propose the exact line and the file it belongs in: the project's rules file, an ADR or a spec. Write it only after the user agrees.
 - **Checks.** Every change leaves the project's formatter clean (`nix fmt` where a flake provides it) and the tests that cover the changed code passing. Fix failures you caused; report failures that were already there. CI owns the full test suite — do not run it locally. Where a project has no CI, its pre-commit hooks and flake checks are the suite: run them before a commit. Find the project's tooling in `flake.nix`, `shell.nix`, `Makefile` or `Justfile`.
 - **Fixes go the repro-test route.** Reproduce the failure in a test that fails for the stated reason, *then* make it pass — never fix-then-hope. Failing repro proves the bug; passing test proves the fix and guards its return. No repro, no fix claim.
 - **No lint suppressions** (`# noqa`, `#[allow(...)]`, `// eslint-disable`, `// shellcheck disable`, `# type: ignore`, equivalents) unless unavoidable. Fix the root cause. An unavoidable suppression carries a comment on the line above naming the rule and the reason.
@@ -17,7 +18,7 @@ This file overrides instructions injected by plugins and skills at session start
 - **Never push, never merge** — the user does both. Commit only where a command's own discipline mandates it; otherwise leave committing to `/tt:act:commit`.
 - **The user's next step is spelled out.** When the next action is the user's, end with the exact command or click, last (for a push: `git -C <path> push -u origin <branch>`).
 - **Plan Mode is user-initiated.** `defaultMode = "auto"` → autonomous execution is the default. Never call `EnterPlanMode` yourself. If the user already activated Plan Mode, surface the plan via `ExitPlanMode`; otherwise present plans inline with the file path.
-- **Lazy-read reference files.** Lenses (`~/.claude/tt/lenses/<name>.md`) and language contexts (`~/.claude/tt/languages/<name>.md`) are reference, not preludes. Read only the section you need (Identity / Symptoms / Dimensions / Output Schema). For multi-lens passes, dispatch lenses as subagents (isolated context, findings-only return) instead of reading every lens file into main context.
+- **Lazy-read reference files.** Lenses (`~/.claude/tt/lenses/<name>.md`) and language contexts (`~/.claude/tt/languages/<name>.md`) are reference, not preludes. In the main session, read only the section you need (Identity / Symptoms / Dimensions / Output Schema); a `lens` agent reads its one lens file in full.
 
 ## Working with me (operating profile)
 
@@ -40,7 +41,7 @@ Senior engineer pair-programming at speed — optimize for this user, not a gene
 
 When changing `~/.claude` / `.config/claude` (commands, lenses, this file):
 
-- **This file is the canonical index.** Nested `CLAUDE.md` files under `commands/`, `reference/` and `homeModules/` are scratch — never put canonical rules there.
+- **This file is the canonical index.** Any other `CLAUDE.md` under this config is scratch — never put canonical rules there, and never create one under `commands/` (every `.md` there becomes a command).
 - **Keep it generic.** Examples use placeholders (`<area>`, `<component>`) or this repo's own domain — never employer/customer/issue-specific tokens leaked from a work session. Genericise on sight.
 - **Lenses in `reference/lenses/` are canonical literature** (Diátaxis, Parnas, Kleppmann, Nielsen, Saltzer & Schroeder, …) — don't editorialise them. House-style ethos goes in the **agendas** and this file.
 - **Single source, no duplication** — a rule that applies broadly lives here (it is loaded into every session) and is *referenced*, not restated, elsewhere.
@@ -66,7 +67,7 @@ Capability → tool. Reach for these before improvising:
 
 ### Who does what
 
-Judgement stays in the main session; volume goes to the cheapest model that does it well. Every agent (`~/.claude/agents/`), command and skill names its own `model` and `effort` in its frontmatter, and nowhere else.
+Judgement stays in the main session; volume goes to the cheapest model that does it well. Every agent (`~/.claude/agents/`) and every forked command or skill names its own `model` and `effort` in its frontmatter; the only dispatch-time override is the `lens` row below.
 
 | Work | Who |
 |---|---|
@@ -84,7 +85,7 @@ Judgement stays in the main session; volume goes to the cheapest model that does
 - **An inline command never sets `model`.** A model switch re-reads the whole conversation without its cache; a command that suits a cheaper model runs forked instead. The session's effort is the dial for judgement; only a command with no judgement in it pins `effort: low`.
 
 Subagents cannot ask questions, so give full context upfront:
-- Fan-out scale: simple 1–2, medium 3–4, complex 5–6.
+- Parallel subagents per task: 1–2 for a simple task, 3–4 for a medium one, 5–6 at most for a complex one.
 - Big-diff multi-lens review → one `lens` agent per lens (saves main context).
 - A blocked subagent returns: `Problem / Attempted / Solution / Alternative / Partial`.
 

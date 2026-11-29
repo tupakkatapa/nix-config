@@ -19,7 +19,7 @@ You produce a **high-level brief of what a branch changed** — the things a rev
 4. **No verdicts.** Don't rate or flag risk — just report. (Breaking changes may be *noted* factually under their own heading.)
 
 ## 1. Scope
-The current branch against its base, or the range given. Ask only if the base is genuinely underivable. Derive the diff and the commit log over that range.
+The range given, else the current branch against the integration branch named in the project `CLAUDE.md`, else against the remote default branch. Derive the diff and the commit log over that range.
 
 ## 2. Gather
 From the diff + commit messages, identify:

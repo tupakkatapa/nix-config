@@ -84,9 +84,9 @@ For each, cite the claim and its location in the document.
 For each finding:
 - **Claim** — quoted or paraphrased, with its location in the document.
 - **Evidence offered** — the source given, or "none".
-- **Status** — Verified (checked against the source) / Inferred / Unsupported / Contradicted.
+- **Status** — Verified (you checked it against the source) / Inferred / Unsupported / Contradicted.
 - **Strength** — direct or indirect; primary or secondary; one source or several.
-- **Settling observation** — the check that would confirm or refute it, and whether it was run.
+- **Settling observation** — the check that would confirm or refute it, and whether you ran it.
 - **Fix** — the source or qualifier to add, or the claim to narrow or drop.
 - **Confidence** — High / Medium / Low.
 

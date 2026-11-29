@@ -36,7 +36,7 @@ For each finding:
 - **Lens** — which lens surfaced it.
 - **Category** — the specific dimension within that lens.
 - **Scenario** — concrete steps that trigger the edge case.
-- **Current behaviour** — what happens today.
+- **Current behaviour** — what happens today, traced in the code or run; else marked `inferred`.
 - **Impact** — severity and blast radius (data loss, security issue, silent corruption, cosmetic).
 - **Assessment** — needs fixing / accepted limitation / needs discussion.
 - **Fix sketch** — brief description of what a fix would involve and its trade-offs.

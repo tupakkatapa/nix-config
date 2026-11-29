@@ -16,11 +16,11 @@ You are conducting a **strict, comprehensive** code review across the full lens 
 
 ## Discipline (non-negotiable)
 
-1. **Every lens runs.** No skipping. A lens with no findings reports "no findings: <one-line reason>" — that statement is itself a deliverable, proving the dimension was inspected.
+1. **Every lens listed in §2 runs.** No skipping. A lens with no findings reports "no findings: <one-line reason>" — that statement is itself a deliverable, proving the dimension was inspected.
 2. **Subagent dispatch is mandatory.** Each lens runs in its own subagent with isolated context, reading its own lens file in full (not lazily — strict mode loads the principles and dimensions). The orchestrator (you) only sees consolidated findings.
 3. **Output Schema is mandatory per finding.** No prose summaries. Each finding has all schema fields populated.
 4. **Citations are mandatory.** Every finding cites the lens principle or symptom it derives from (e.g. "violates `architecture` principle 5: Pull complexity downwards" or "matches `security` symptom: errors leak stack traces to unauthenticated callers"). Anchors the judgment in canon.
-5. **Block-on-Blocker / High.** Review cannot close while any Blocker or High remains unresolved or explicitly acknowledged with rationale.
+5. **Block-on-Blocker / High.** Review cannot close while any Blocker or High is neither resolved nor explicitly acknowledged with rationale.
 6. **Two-hats disposition is mandatory.** Each finding tagged with its next-step owner.
 
 ## 1. Clarify Scope

@@ -58,7 +58,7 @@ Each *tidying* is a small, behaviour-preserving improvement. They are the unit o
 - Is trailing whitespace stripped? Final newline present?
 
 ### Naming
-- Same concept → same name across file / module / codebase?
+- Same concept → same identifier across file / module / codebase? (Names on a public surface: defer to `ux`.)
 - Casing matches language and project convention?
 - Abbreviations consistent (`configuration → config` everywhere or never)?
 - Boolean naming reflects the state being asked (`is_*`, `has_*`, `should_*`)?
@@ -80,7 +80,7 @@ Each *tidying* is a small, behaviour-preserving improvement. They are the unit o
 - Every retained comment carries information the code cannot?
 - Code-restating comments removed?
 - Commented-out blocks removed?
-- Out-of-date doc comments either updated or removed?
+- Out-of-date doc comments: defer to `documentation`.
 - `TODO` / `FIXME` markers carry an owner, ticket, or date?
 
 ## Output Schema
@@ -93,9 +93,9 @@ For each finding:
 - **Confidence** — High / Medium / Low.
 
 ## Mode Awareness
-This role runs **last** in any agenda — after every other lens has settled. Applying form to code that is about to be restructured is wasted motion. See `~/.claude/CLAUDE.md` for the canonical mode taxonomy.
+See `~/.claude/CLAUDE.md` for the canonical mode taxonomy.
 
 Default when invoked solo: apply formatter, naming, and ordering fixes directly. Run the project's formatter once at the end. Leave subjective reorganisation (file splits, large reorderings) as proposals rather than direct edits.
 
 ## Handoff
-Return the per-file diff list. If invoked by an orchestrator, this is the last lens to run; the orchestrator typically follows with automated checks (pre-commit, linters, tests) and the consolidated summary.
+Return findings; solo, also the per-file diff list. If invoked by an orchestrator, this is the last lens to run; the orchestrator typically follows with automated checks (pre-commit, linters, tests) and the consolidated summary.

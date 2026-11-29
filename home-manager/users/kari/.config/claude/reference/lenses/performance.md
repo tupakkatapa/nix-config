@@ -90,7 +90,7 @@ For each, cite location, the measurement that exposed it, and the cost.
 - Dependency closure proportionate to the surface used?
 
 ### Perceived Latency
-- Progress indication for operations >1 s?
+- Progress indication for operations >1 s: defer to `ux`.
 - Optimistic UI / streaming results where useful?
 - Cancellation reaches the actual work, not just the UI?
 
@@ -101,12 +101,13 @@ For each, cite location, the measurement that exposed it, and the cost.
 ## Output Schema
 For each finding:
 - **Location** — `file:line`, endpoint, or query.
-- **Workload & measurement** — what was run, the numbers observed.
+- **Workload & measurement** — what was run, the numbers observed; if nothing was run, `not measured` and the measurement to take.
 - **Bottleneck** — what is slow and why (algorithm / IO / allocation / lock / contention).
 - **Root cause** — the design choice or coding pattern behind it.
 - **Fix** — concrete change (algorithm / data structure / async / cache / coalesce / partition).
 - **Predicted improvement** — order-of-magnitude estimate.
 - **Verification** — measurement to re-take after the fix; reject if it doesn't show the predicted improvement.
+- **Severity** — Blocker / High / Medium / Low / Nit.
 - **Confidence** — High / Medium / Low.
 
 Reject the temptation to file findings without numbers. That is micro-optimisation, not performance engineering.

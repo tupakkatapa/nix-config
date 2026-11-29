@@ -120,9 +120,10 @@ For each, cite the view (or stylesheet location) and the element. Questions mark
 For each finding:
 - **View and element** — screen, component, chart; `file:line` of the style when known.
 - **Defect** — what the eye gets wrong; name the principle violated.
-- **Measure** — observed value against the threshold (contrast ratio, px, characters per line, count of sizes or colours).
+- **Measure** — observed value against the threshold (contrast ratio, px, characters per line, count of sizes or colours), computed from values in the source; else "not measured".
 - **Proposed change** — concrete: new value, token, spacing, weight, colour role, element to erase.
 - **Source class** — normative / canon / practitioner / derived.
+- **Severity** — Blocker / High / Medium / Low / Nit.
 - **Confidence** — High / Medium / Low.
 
 ## Automated tooling

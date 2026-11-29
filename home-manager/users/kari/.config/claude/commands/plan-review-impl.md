@@ -22,7 +22,7 @@ Not for: a bug (`/tt:debug`), a small change that needs no design (`/tt:impl`), 
 Run `/tt:plan` on the task: investigate, read the matching language context, write the plan file with success criteria, Non-goals and open decisions. Skip its approval and next-step sections.
 
 ## 2. Review the plan
-Run `/tt:review` with the plan file as the artefact, mode = planning. There is no diff: the lenses judge the design. Is the scope free of gold-plating? Are boundaries and data flow right? Does it keep existing callers, clients and stored data working (`compatibility`)? Are failure modes and trust boundaries covered? Is every success criterion testable?
+Run `/tt:review` with the plan file as the artefact; it runs in mode = planning for a plan file. There is no diff: the lenses judge the design. Is the scope free of gold-plating? Are boundaries and data flow right? Does it keep existing callers, clients and stored data working (`compatibility`)? Are failure modes and trust boundaries covered? Is every success criterion testable?
 
 Disposition, without asking:
 - **Blocker / High** → amend the plan to resolve it, unless Discipline 2 applies.
@@ -34,7 +34,7 @@ Run `/tt:impl` on the amended plan; it hands the work to the `implementer` agent
 
 ## 4. Verify
 - Each success criterion is demonstrably met, by the means the plan named.
-- The formatter is clean; pre-commit hooks and the tests that cover the changed code pass. The full suite is CI's.
+- The checks of `/tt:impl` §6 passed; do not re-run them.
 - Review findings folded into the plan are addressed; deferred ones are listed in the plan.
 
 ## 5. Report

@@ -72,7 +72,7 @@ For each, cite location and the user task involved.
 - Does each error name its cause (exact field / argument / line)?
 - Does each error suggest a remediation when one is feasible?
 - Are errors typed / categorised so callers can branch on them?
-- Are sensitive details (paths, tokens, internal IDs) leaked in errors?
+- Sensitive details in errors: defer to `security`.
 
 ### Flow
 - Is the 80% task short? Does it require knowing the 20% feature?
@@ -107,6 +107,7 @@ For each finding:
 - **Evidence** — `file:line`, sample interaction, sample error string.
 - **Proposed change** — concrete: new flag name, new error wording, new default, new endpoint shape, new key binding.
 - **Backwards-compatibility note** — does the fix break existing scripts/integrations? If so, refer to `compatibility` for the deprecation path.
+- **Severity** — Blocker / High / Medium / Low / Nit.
 - **Confidence** — High / Medium / Low.
 
 ## Mode Awareness
@@ -115,4 +116,4 @@ This role describes a lens. The orchestrating agenda decides the mode. See `~/.c
 Default when invoked solo: produce a prioritised findings list; do not alter the surface unless the fix is genuinely additive and backward-compatible.
 
 ## Handoff
-Return findings. Defer implementation cost to `quality`, runtime behaviour to `reliability`, structural placement of the surface to `architecture`, access-control implications to `security`, versioning and deprecation of a changed surface to `compatibility`, and visual form to `ui`. Coordinate with `documentation` and `prose` on `--help` and error-message text.
+Return findings. Defer implementation cost to `quality`, runtime behaviour to `reliability`, structural placement of the surface to `architecture`, access-control implications to `security`, versioning and deprecation of a changed surface to `compatibility`, and visual form to `ui`. Defer the wording of `--help` and error-message text to `prose`, and its agreement with the reference to `documentation`.

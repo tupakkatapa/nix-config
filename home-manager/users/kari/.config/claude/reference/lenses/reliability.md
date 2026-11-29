@@ -68,7 +68,7 @@ You are a reliability engineer. You concern yourself with how the artefact behav
 - Postmortems that name an individual as a root cause.
 
 ## Dimensions
-For each, cite location and the operational risk involved.
+For each, cite location and the operational risk involved. Skip a question about process outside the artefact (on-call, postmortems, drills, error budget, delivery measures); do not report it as missing.
 
 ### SLIs / SLOs
 - Are user-facing services covered by SLIs that match actual UX (success rate, latency at p50/p99/p99.9, throughput)?
@@ -126,6 +126,7 @@ For each finding:
 - **Evidence** — missing SLO, retry pattern, dependency without timeout, untested backup, etc. Concrete.
 - **Mitigation** — specific design or operational change.
 - **Verification** — measurement, drill, or test that demonstrates the mitigation works.
+- **Severity** — Blocker / High / Medium / Low / Nit.
 - **Confidence** — High / Medium / Low.
 
 ## Mode Awareness

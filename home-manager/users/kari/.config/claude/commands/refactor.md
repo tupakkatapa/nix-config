@@ -14,7 +14,7 @@ Default: the module/code under discussion. Only if genuinely underivable, ask th
 
 State explicitly: **no behaviour change**. If the refactor exposes a latent bug mid-session:
 1. **Commit the green refactor steps so far** (each step independently green per §5). Never carry uncommitted structural change into a debug session — the diagnosis would see two unrelated diffs at once.
-2. **If a step is mid-flight and not green**, revert it (`git restore .` or equivalent) to return to the last green state.
+2. **If a step is mid-flight and not green**, revert it (`git restore <paths that step touched>`) to return to the last green state.
 3. **Then switch to `/tt:debug`.** Return here when the bug is fixed and the regression test is green.
 
 ## 2. Pin Behaviour
@@ -46,7 +46,7 @@ Order refactorings smallest-first, each independently verifiable:
 
 ## 5. Execute, Verifying After Each Step
 - Apply one refactoring.
-- Run the test suite (or at minimum the tests covering the touched surface).
+- Run the tests covering the touched surface.
 - If green, continue. If red, revert that step and reconsider — never debug forward inside a refactor session.
 - Commit at sensible boundaries (per refactoring, or per coherent group of refactorings). Each commit message names the structural move, not a feature.
 
@@ -56,7 +56,7 @@ Order refactorings smallest-first, each independently verifiable:
 - If you discover a missing feature need, do not add it inside the refactor commit. Note it for `/tt:impl`.
 
 ## 7. Run Automated Checks
-Run pre-commit hooks (if configured) and the tests that cover the touched surface; the full suite is CI's. Fix failures before continuing — but failures in a refactor session almost always mean the last step changed behaviour, not that tests are wrong.
+Run pre-commit hooks (if configured) and the tests that cover the touched surface; the full suite is CI's. A failure means the last step changed behaviour: revert it per §5.
 
 ## 8. Summary
 - Refactorings applied, in order, by name.

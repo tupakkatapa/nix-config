@@ -44,11 +44,10 @@ integration=${integration:-main}
 ```
 
 ### Upcoming work (clean tree)
-Fetch and fast-forward the integration branch first:
+Fetch, then branch from the remote integration branch:
 ```bash
 git fetch origin
-git merge --ff-only "origin/$integration"
-git checkout -b "<branch-name>"
+git checkout --no-track -b "<branch-name>" "origin/$integration"
 ```
 
 ### Work in progress (uncommitted)
@@ -59,14 +58,14 @@ git checkout -b "<branch-name>"
 
 ### Work already committed to wrong branch — destructive sequence
 
-This path rewinds the integration branch. **Refuse if the working tree has uncommitted changes** (they would be destroyed by `git reset --hard`). Stash or commit first.
+This path rewinds the integration branch. **Refuse if the working tree has uncommitted changes** (they would be destroyed by `git reset --hard`). Commit first (`/tt:act:commit`).
 
 Step-by-step:
 
 1. **Verify clean working tree** — abort otherwise:
    ```bash
    if [[ -n "$(git status --porcelain)" ]]; then
-     echo "Uncommitted changes present. Stash or commit before proceeding." >&2
+     echo "Uncommitted changes present. Commit before proceeding." >&2
      exit 1
    fi
    ```

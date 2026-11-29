@@ -92,7 +92,7 @@ pre-commit.settings.hooks = {
 };
 ```
 
-`check.enable = false` keeps the hooks out of `nix flake check`; they fire on `git commit` through the devshell's `shellHook`. Language hooks are in `rs.md` and `js.md`. `.pre-commit-config.yaml` is generated; ignore it.
+`check.enable = false` keeps the hooks out of `nix flake check`; they fire on `git commit` through the devshell's `shellHook`. Language hooks are in `rust.md` and `javascript.md`. `.pre-commit-config.yaml` is generated; ignore it.
 
 ## Checks
 
@@ -138,12 +138,12 @@ in
 - All implementation under `config = lib.mkIf cfg.enable`.
 - Validate with types (`lib.types.port`, `lib.types.package`).
 - The firewall opens only on `openFirewall`.
-- Build `ExecStart` with `utils.escapeSystemdExecArgs` (molesk), not string concatenation.
+- Build `ExecStart` with `utils.escapeSystemdExecArgs` (add `utils` to the module arguments), not string concatenation.
 - Harden services: dedicated user and group, `NoNewPrivileges = true`, `ProtectSystem = "strict"`, `ProtectHome = true` (kaloriina) or `"tmpfs"` with `BindReadOnlyPaths` when the service reads paths under home (molesk), plus the `Protect*`/`Restrict*` set in `molesk/module.nix`.
 
 ## Packaging
 
-- Derive `pname` and `version` from the manifest (`lib.importTOML ./Cargo.toml`, `lib.importJSON ./package.json`); never hand-maintain them. Rust: `rs.md`. JS: `js.md`. Shell: `sh.md`.
+- Derive `pname` and `version` from the manifest (`lib.importTOML ./Cargo.toml`, `lib.importJSON ./package.json`); never hand-maintain them. Rust: `rust.md`. JS: `javascript.md`. Shell: `shell.md`.
 - Limit `src`: `lib.sourceByRegex` with anchored patterns (Rust packages) or `lib.fileset.toSource` (`molesk/package.nix`, checks in kaloriina).
 - Runtime tools reach a binary through `makeWrapper` and `wrapProgram --prefix PATH : ${lib.makeBinPath [ ... ]}`.
 - `meta` carries `description`, `license`, `mainProgram` (molesk, kaloriina, tpm-host-key).

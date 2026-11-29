@@ -110,6 +110,7 @@ For each finding:
 - **Evidence** — `file:line`, before/after signature or schema, an input that worked before and fails after.
 - **Compatible alternative** — the additive form: new name beside the old, default preserving prior behaviour, expand/migrate/contract steps.
 - **Migration note** — what a consumer must do, and the version signal required, if the break stands.
+- **Severity** — Blocker / High / Medium / Low / Nit.
 - **Confidence** — High / Medium / Low.
 
 ## Automated tooling

@@ -7,7 +7,7 @@ Conventions from `~/Workspace/tupakkatapa/molesk` (Node and Express server, the 
 - **No build step.** No bundler or transpiler in either project.
 - **Module system follows the runtime.** CommonJS in the Node server (`require`, `module.exports`, molesk); ES modules in the browser and its tests (`.mjs`, kaloriina). Do not mix in one tree.
 - **Pedantic oxlint** in pre-commit and in `nix flake check`. Suppressions (`// oxlint-disable`, `// eslint-disable`) follow the global rule in `~/.claude/CLAUDE.md`.
-- **ESLint is not run.** molesk keeps `eslint`, `@eslint/js` and `globals` as devDependencies only; it has no `eslint.config.js`.
+- **ESLint is not run.** No project has `eslint` or an `eslint.config.js`; do not add them.
 
 ## package.json
 
@@ -23,7 +23,7 @@ Shape of `molesk/package.json` (no `description`, `main`, `private`, `license`, 
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
-    "prettier": "^3.4.2"
+    "mermaid": "^12.3.0"
   }
 }
 ```

@@ -12,7 +12,7 @@ Distinct from:
 
 ## 1. Locate or Create the Plan
 - Default plan location: `docs/plans/YYYY-MM-DD-<short-kebab-title>.md` (the convention written by `/tt:plan`). If the user names a specific plan, read that one; otherwise read the file whose slug matches the current branch name. No match means no plan.
-- **If no plan exists and the work is non-trivial** (new feature, multi-file change, architectural decision, unclear requirements, anything that crosses module boundaries), **run `/tt:plan` first**, then continue here with its plan. Do not improvise a plan inside this agenda.
+- **If no plan exists and the work is non-trivial** (new feature, multi-file change, architectural decision, unclear requirements, anything that crosses module boundaries), **run `/tt:plan` first**, and continue here only after the user approves its plan. Do not improvise a plan inside this agenda.
 - **If the work is trivial** (typo, single-line fix, mechanical change, user-supplied detailed specs that obviate planning), proceed without a plan — **state the trivial-work classification and what you will do in one line, then proceed without waiting for acknowledgement** (the user interrupts if wrong). If the scope grows mid-execution, stop and route to `/tt:plan`.
 
 ## 2. Who Executes
@@ -37,14 +37,14 @@ Execute step-by-step against the plan (or the task description, for trivial work
 - Check each step against the plan's **Non-goals**; a change that breaches one is a plan-invalidating deviation.
 - Deviations from the plan: **minor** (same intent, different mechanics) → flag in one line and proceed; **plan-invalidating** (broken assumption, changed scope) → stop, don't silently improvise.
 
-If you discover the plan is wrong (assumption broken, blocked by missing context, surfaces a bug), stop and return to `/tt:plan` rather than patch over it.
+If you discover the plan is wrong (assumption broken, blocked by missing context, surfaces a bug), stop and report it rather than patch over it; the main session returns to `/tt:plan`.
 
 ## 5. Testing
 Implement tests covering:
 - **Positive cases** — correct behaviour with valid inputs and expected usage.
 - **Negative cases** — invalid inputs, edge cases, error conditions; what should fail, fails gracefully.
 
-Adapt to the project's testing tools and conventions. If no test infrastructure exists, propose one — but that proposal goes through `/tt:plan`, not inline.
+Adapt to the project's testing tools and conventions. If no test infrastructure exists for this kind of change, verify with the strongest check the project has (build, evaluation, dry run) and say which.
 
 **Two hats for tests** (Beck): a new test file, fixture or harness is structural; cases added to an existing harness ride with the behaviour they cover. Do not commit here: `/tt:act:commit` splits structural from behavioural when it commits.
 

@@ -13,7 +13,7 @@ Detect the integration branch as in `/tt:act:branch` §3 (symbolic-ref → `gh` 
 git log "$integration..HEAD" --oneline --no-merges
 ```
 
-Or diff against the last version-bump commit on a feature branch:
+When a range argument was given, use it. When the integration-branch range is empty (run on the integration branch itself), use the range since the last version-bump commit:
 `git log $(git log --grep '^chore: bump' -1 --format=%H)..HEAD --oneline --no-merges`. If no bump commit exists, fall back to the integration-branch diff above (an empty inner result would silently yield `HEAD..HEAD` = nothing).
 
 New, unreleased work goes under `## [Unreleased]`. Do **not** invent a version heading or date here — that is `/tt:act:bump`'s job at release time.

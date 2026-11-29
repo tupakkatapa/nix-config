@@ -154,6 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = ./tpm-host-key.sh;
   dontUnpack = true;
 
+  buildInputs = [ /* the tools the script calls */ ];
   nativeBuildInputs = [ makeWrapper ];
   installPhase = ''
     install -D -m 755 $src $out/bin/${finalAttrs.pname}

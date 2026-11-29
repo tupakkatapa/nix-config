@@ -3,7 +3,7 @@ description: "After the user pushed: open a draft PR against the integration bra
 argument-hint: "[base branch | merged]"
 ---
 
-You are taking a pushed branch through CI, or watching the pipeline after a merge. You never push and never merge; the user does both.
+You are taking a pushed branch through CI, or watching the pipeline after a merge. You never push and never merge the PR; the user does both.
 
 ## 1. Detect the state
 Check in this order and take the first that holds:
@@ -27,11 +27,11 @@ Merge conflicts with the base: merge the base branch in and resolve (a plain pus
 A failure unrelated to the branch (flaky job, broken base, infrastructure) is reported with its evidence, not patched around.
 
 ## 5. After a merge
-Watch the pipeline on the target branch: build, deploy, and migrations if the project has them. Then check the deployed service's logs for new errors since the deploy, where the project gives access. Report what ran and what was checked; a step that could not be checked is named as unchecked.
+Watch the pipeline on the target branch (`gh run list --branch <target>`, then `gh run watch <id>` in the background): build, deploy, and migrations if the project has them. Then check the deployed service's logs for new errors since the deploy, where the project gives access. Report what ran and what was checked; a step that could not be checked is named as unchecked.
 
 If the work ran in a worktree, end with the commands to remove it and its local branch (`git worktree remove <path>` and `git branch -d <branch>`), for the user to run.
 
 ## 6. Report
 - State: green, red (with the failing check and cause), or waiting on the user.
 - The PR URL.
-- The user's next action, last, as an exact command: on green `gh pr ready <number>`, then the merge is theirs.
+- The user's next action, last, as an exact command: before a merge, on green `gh pr ready <number>`, then the merge is theirs; after a merge, the §5 worktree commands.

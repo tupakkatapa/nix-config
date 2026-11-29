@@ -31,7 +31,7 @@ If a single brief spans multiple target types (e.g. "compare our impl against up
 A research session without a question wanders. Capture explicitly:
 
 - **Question(s)** — one to three precise questions this brief must answer. "Tell me about X" is not a research question; "would X meet our isolation requirements and what does the migration cost?" is.
-- **Decision(s) it informs** — the downstream agenda this feeds (`/tt:plan`, `/tt:debug`, `/tt:refactor`, …). Research detached from a decision is a plain inline explanation, not this agenda.
+- **Decision(s) it informs** — the downstream agenda this feeds (`/tt:plan`, `/tt:debug`, `/tt:refactor`, …). Write `none` when the brief is itself the deliverable.
 - **Out-of-scope** — adjacent questions deferred so the brief doesn't sprawl.
 - **Stop condition** — the level of confidence that ends the session. Research expands forever otherwise.
 
@@ -114,4 +114,4 @@ Branch by what the questions were aimed at:
 - **Brief surfaces risks worth flagging** → `/tt:edge-cases` against the relevant artefact before commitment.
 - **Nothing actionable yet** — file the brief and stop. No further agenda required.
 
-If research reveals that the original question was the wrong question (a common outcome — the cheapest research result is "you were asking about X but the real question is Y"), update the brief with a short note and rerun this agenda against the refined question.
+If research reveals that the original question was the wrong question (a common outcome — the cheapest research result is "you were asking about X but the real question is Y"), state the refined question under **Open questions** and stop; the user decides whether to rerun.

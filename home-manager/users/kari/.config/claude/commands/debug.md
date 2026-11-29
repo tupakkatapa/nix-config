@@ -14,7 +14,7 @@ A bug you cannot reliably trigger is a bug you cannot fix. Before anything else:
 - Build a minimal reliable repro: smallest input, fewest steps, deterministic outcome.
 - If the symptom is flaky, treat the flake itself as the bug — a non-deterministic test masks real failures.
 
-If reproduction is impossible (production-only, intermittent, environmental), capture the strongest evidence available (logs, traces, dumps) and proceed — but flag that fix verification will be probabilistic.
+If reproduction is impossible (production-only, intermittent, environmental), capture the strongest evidence available (logs, traces, dumps) and proceed — but report the change as unverified, not as a fix (repro-test rule).
 
 ## 2. Characterise
 - Read the failing code and its callers. Trace the data flow that produced the symptom.
@@ -47,10 +47,10 @@ A symptom can have multiple coincident causes. Don't stop at the first that fits
 ## 5. Verify
 - Run the targeted experiment: minimal change at the suspected root, observe the prediction.
 - If the prediction holds and competing hypotheses are now ruled out, the root is confirmed.
-- If not, return to step 3 with the new evidence — don't escalate the fix to compensate for a wrong diagnosis.
+- If not, return to §4 with the new evidence — don't escalate the fix to compensate for a wrong diagnosis.
 
 ## 6. Fix — commit ordering matters
-Write the §7 regression test **before** the fix (repro-test rule: it must fail against the unfixed code); the commit order below governs how changes land, not the order they're written. Apply Beck's two-hats discipline rigorously. The order of commits in a debug session is:
+Write the §7 regression test **before** the fix (repro-test rule: it must fail against the unfixed code); the commit order below governs how changes land, not the order they're written. Apply Beck's two-hats discipline rigorously. The order of commits, made after §8 passes, is:
 
 1. **Structural prep (if needed)** — testability seams (Feathers), broken dependencies, characterisation tests. Each its own commit, behaviour-preserving. Apply via `/tt:refactor` discipline.
 2. **Behavioural fix** — the minimal change at the root, not at the symptom. Its own commit.

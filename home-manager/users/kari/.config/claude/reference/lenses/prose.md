@@ -101,6 +101,7 @@ For each finding:
 - **Defect** — the principle violated, by number.
 - **Evidence** — the quoted sentence, with its word count where length is the defect.
 - **Rewrite** — the replacement sentence, or "delete".
+- **Severity** — Blocker / High / Medium / Low / Nit.
 - **Confidence** — High / Medium / Low.
 
 ## Mode Awareness
@@ -109,4 +110,4 @@ This role describes a lens. The orchestrating agenda decides the mode. See `~/.c
 Default when invoked solo: produce a prioritised findings list with a rewrite for each finding. Apply rewrites that keep the meaning. Surface rewrites that change a claim as proposals.
 
 ## Handoff
-Return findings. Defer document mode, discoverability, and lifecycle to `documentation`. Coordinate with `ux` on error messages and `--help` text, and with `style` on code comments.
+Return findings. Defer document mode, discoverability, and lifecycle to `documentation`. Own the wording of error messages and `--help` text; defer their content to `ux` and code comments to `style`.

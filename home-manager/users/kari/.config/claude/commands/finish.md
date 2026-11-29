@@ -12,7 +12,7 @@ You are running the **final pre-merge sign-off**. The branch is "done" — prove
 **Do NOT run the full test suite — CI owns that.** This agenda runs only the changed/new tests and reasons about the rest. It does not gate on a green full suite; it gates on the work being documented, proven, and non-breaking.
 
 ## Discipline (non-negotiable)
-1. **Every gate runs, in order.** A later pass never excuses an earlier failure.
+1. **Every gate runs, in order** (§5 names its one skip). A later pass never excuses an earlier failure.
 2. **Evidence before assertion.** Every "pass" carries the artefact/output that proves it. No claim without evidence.
 3. **Block beats optimism.** Any gate failure → **refuse the promise**. Never say "merge-ready" on partial evidence.
 4. **Orchestrate, don't reimplement.** Delegate to `/tt:docs`, `/tt:act:changelog` and `/tt:review`.
@@ -29,10 +29,12 @@ Apply `/tt:docs` discipline to the diff. Every changed public surface is reflect
 - **Evidence:** each touched surface → its doc location (or "internal, n/a"); comments/docstrings on the diff verified true; changelog updated or "no changelog".
 
 ## 3. Gate — Tests prove it
-For every behavioural change, a test exists that exercises it and **would fail if the change were reverted** — positive, negative, and edge cases. Run **only the new/changed tests** (targeted); CI runs the full suite.
-- **Block** if new/changed behaviour lacks such a test, or a targeted test fails.
+For every behavioural change, tests exist that exercise it and **would fail if the change were reverted**. Keep the smallest set that does this: each test pins a contract or a measured behaviour, not the implementation. Run **only the new/changed tests** (targeted); CI runs the full suite.
+- **Block** if new/changed behaviour lacks such a test (for a measured change: the measurement), or a targeted test fails.
 - **Where the project has no test infrastructure for this kind of change** (declarative config, infrastructure code), the evidence is the strongest check the project does have: a build, an evaluation, a dry run, or a manual check with its output. Say which.
-- **Evidence:** test names mapped to the behaviours they pin + the targeted run output (or, if the tests can't be run in isolation cheaply, an inspection argument that they hold).
+- **Where the project can run the change**, run it once the way its user or caller does and quote the output. Passing tests can still miss the intent.
+- **A measured change** is one whose result is better or worse, not right or wrong (algorithm, model, threshold). A test cannot prove it: measure it against the base, and compare the difference with the run-to-run spread.
+- **Evidence:** test names mapped to the behaviours they pin + the targeted run output (or, if the tests can't be run in isolation cheaply, an inspection argument that they hold); the output of the run as the user; for a measured change, the numbers.
 
 ## 4. Gate — No breaking changes, no regressions
 Analyse, do not run the suite. Apply the `compatibility` lens (`~/.claude/tt/lenses/compatibility.md`): diff public surfaces against base — endpoints, request/response fields, CLI flags, config/module options, exported functions — and reason about existing callers.
