@@ -129,6 +129,7 @@
     { name = "TVkaista"; url = "https://www.tvkaista.org/"; }
     { name = "Twitch"; url = "https://www.twitch.tv/"; }
     { name = "Kick"; url = "https://kick.com/"; }
+    { name = "Patreon"; url = "https://www.patreon.com/home"; }
 
     # Games
     { name = "G2A"; url = "https://www.g2a.com/"; }
@@ -219,6 +220,12 @@
 
     # Travel
     { name = "Skyscanner"; url = "https://www.skyscanner.fi/lennot"; }
+    { name = "Google Flights"; url = "https://www.google.com/travel/flights"; }
+    { name = "Momondo"; url = "https://www.momondo.fi/"; }
+    { name = "Finnair"; url = "https://www.finnair.com/"; }
+    { name = "Norwegian"; url = "https://www.norwegian.com/"; }
+    { name = "SAS"; url = "https://www.flysas.com/"; }
+    { name = "Ryanair"; url = "https://www.ryanair.com/"; }
   ];
 
   Finance = [
