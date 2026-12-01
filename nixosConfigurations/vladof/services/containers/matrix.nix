@@ -4,6 +4,7 @@
 , domain
 , containerConfig
 , globalContainerConfig
+, unstable
 , ...
 }:
 let
@@ -54,6 +55,8 @@ in
 
       services.matrix-tuwunel = {
         enable = true;
+        # Delayed events (2.0) end a call whose client is gone
+        package = unstable.matrix-tuwunel;
         user = "matrix";
         group = "matrix";
         settings.global = {
@@ -61,6 +64,7 @@ in
           address = [ "0.0.0.0" ];
           port = [ containerConfig.matrix.port ];
           appservice_dir = "/run/tuwunel/appservices";
+          well_known.rtc_transports = [{ type = "livekit"; livekit_service_url = containerConfig.matrix.livekitServiceUrl; }];
           # Tokens come from TUWUNEL_APPSERVICE__DOUBLEPUPPET__{AS,HS}_TOKEN
           appservice.doublepuppet = {
             sender_localpart = "doublepuppet";

@@ -79,8 +79,9 @@ let
         lastOctet = 19;
         uid = 10010;
       };
-      matrix = {
+      matrix = rec {
         addr = "matrix.${domain}";
+        livekitServiceUrl = "https://${addr}/livekit/jwt";
         port = 6167;
         private = false;
         lastOctet = 20;
@@ -138,7 +139,13 @@ let
   wellKnownServer = builtins.toJSON { "m.server" = "matrix.${domain}:443"; };
   wellKnownClient = builtins.toJSON {
     "m.homeserver".base_url = "https://matrix.${domain}";
+    "org.matrix.msc4143.rtc_foci" = [{ type = "livekit"; livekit_service_url = containerConfig.matrix.livekitServiceUrl; }];
   };
+
+  jwtPort = 7882;
+  rtc = { tcp_port = 7881; port_range_start = 50100; port_range_end = 50200; };
+  # Shared by the two services only, so each boot makes a new one
+  livekitKey = "/run/livekit-key/key";
 
   # Element web pre-configured for our homeserver
   elementWeb = pkgs.element-web.override {
@@ -168,6 +175,17 @@ let
       })
       publicServices
     // {
+      "${containerConfig.matrix.addr}" = with containerConfig.matrix; ''
+        handle_path /livekit/jwt/* {
+          reverse_proxy 127.0.0.1:${toString jwtPort}
+        }
+        handle_path /livekit/sfu/* {
+          reverse_proxy 127.0.0.1:${toString config.services.livekit.settings.port}
+        }
+        handle {
+          reverse_proxy http://${localAddress}:${toString port}
+        }
+      '';
       # Element web client
       "element.${domain}" = ''
         root * ${elementWeb}
@@ -279,6 +297,40 @@ in
   };
   users.users.caddy.extraGroups = [ "acme" ];
 
+  services.livekit = {
+    enable = true;
+    keyFile = livekitKey;
+    # Reached from the home network and the VPN only, at the host's own
+    # address; the containers' bridges are no route for a phone
+    settings.rtc = rtc // { node_ip = "10.42.0.8"; interfaces.includes = [ "enp4s0" ]; };
+  };
+  services.lk-jwt-service = {
+    enable = true;
+    package = unstable.lk-jwt-service;
+    keyFile = livekitKey;
+    port = jwtPort;
+    livekitUrl = "wss://${containerConfig.matrix.addr}/livekit/sfu";
+  };
+  systemd.services = {
+    # Users of other homeservers may join a call but not start one
+    lk-jwt-service.environment.LIVEKIT_FULL_ACCESS_HOMESERVERS = domain;
+    livekit-key = {
+      description = "Key shared by LiveKit and lk-jwt-service";
+      requiredBy = [ "livekit.service" "lk-jwt-service.service" ];
+      before = [ "livekit.service" "lk-jwt-service.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        RemainAfterExit = true;
+        RuntimeDirectory = "livekit-key";
+        RuntimeDirectoryMode = "0700";
+        UMask = "0077";
+      };
+      script = ''
+        echo "lk-jwt-service: $(od -An -tx1 -N32 /dev/urandom | tr -d ' \n')" > ${livekitKey}
+      '';
+    };
+  };
+
   # TLS/SSL certificates
   security.acme = {
     acceptTerms = true;
@@ -320,7 +372,9 @@ in
         443
         wanHttpPort # WAN HTTP
         wanHttpsPort # WAN HTTPS
+        rtc.tcp_port # LiveKit media
       ];
+    allowedUDPPortRanges = [{ from = rtc.port_range_start; to = rtc.port_range_end; }];
   };
 
   # Secrets

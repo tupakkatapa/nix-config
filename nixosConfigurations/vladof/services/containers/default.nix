@@ -73,7 +73,7 @@ in
     (import ./plex.nix { inherit config lib domain dataDir containerConfig globalContainerConfig; })
     (import ./radicale.nix { inherit config lib domain dataDir containerConfig globalContainerConfig; })
     (import ./ntfy.nix { inherit lib domain dataDir containerConfig globalContainerConfig; })
-    (import ./matrix.nix { inherit config lib domain dataDir containerConfig globalContainerConfig; })
+    (import ./matrix.nix { inherit config lib domain dataDir containerConfig globalContainerConfig unstable; })
     (import ./kaloriina.nix { inherit pkgs dataDir containerConfig inputs globalContainerConfig; })
     (import ./atuin.nix { inherit dataDir containerConfig globalContainerConfig; })
     (import ./molesk { inherit config lib pkgs domain dataDir containerConfig inputs globalContainerConfig; })

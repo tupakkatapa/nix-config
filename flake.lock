@@ -1050,11 +1050,11 @@
         "treefmt-nix": "treefmt-nix_3"
       },
       "locked": {
-        "lastModified": 1795788313,
-        "narHash": "sha256-9v9r7eyLEtvgy4sb4A7DtOPlQDyEybCgImKFh6hsipk=",
+        "lastModified": 1796248459,
+        "narHash": "sha256-k69F2oNqaYOmn9lP7IMoTCou9TQG9RIGxHLcHlDHDq4=",
         "owner": "tupakkatapa",
         "repo": "herdr-matrix",
-        "rev": "893c2c97bccbb1403a0f666d88704d70c1b7ce75",
+        "rev": "ff5f15e1921193ebe426e5af5ee82db20144e896",
         "type": "github"
       },
       "original": {
@@ -1484,11 +1484,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1793540411,
-        "narHash": "sha256-fiPJ88izTVucjeo2EQ3jk4aWmLg03I1D4vxnX2QjEgE=",
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0bb2eedc20e4739f29e8045034f2828ad7054f8f",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
         "type": "github"
       },
       "original": {

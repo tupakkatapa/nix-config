@@ -159,15 +159,24 @@ in
         tokenFile = osConfig.age.secrets.matrix-gate-token.path;
       };
       transcribe = {
-        model = {
-          url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin";
-          hash = "sha256-G+OpsgY4Z7k35k4ux0gzZKeZF+FX+pjF2UtcH//qmHs=";
-        };
+        enable = true;
+        gpuDevice = 0;
+        # Read at each voice message; the words stay out of the store and of this repository
+        vocabularyFile = "${config.xdg.configHome}/herdr/vocabulary";
         # Detection mislabels accented English as Finnish
         language = "en";
       };
+      speak.enable = true;
+      record.enable = true;
+      call = {
+        enable = true;
+        livekitServiceUrl = "https://matrix.coditon.com/livekit/jwt";
+      };
     };
   };
+
+  # The user manager carries the TV session's display, where a pane would open login links
+  systemd.user.services.herdr.Service.UnsetEnvironment = [ "DISPLAY" "WAYLAND_DISPLAY" "SWAYSOCK" ];
 
   # The path of a decrypted secret stays the same; a new token must restart the bot
   systemd.user.services.herdr-matrix.Unit.X-Restart-Triggers = [ (builtins.hashFile "sha256" osConfig.age.secrets.herdr-matrix-env.file) ];
