@@ -216,7 +216,7 @@ rec {
       key = "workout";
       alias = "Workout";
       icon = "mdi:dumbbell";
-      lights = with lights; [ bedroom dining ];
+      lights = with lights; [ bedroom ];
       defaultBrightness = 90;
       defaultPreset = "Daylight";
       defaultDuration = 70; # minutes
