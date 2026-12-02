@@ -51,6 +51,8 @@ The pad follows what is on screen. A game (RetroArch, Steam) gets the pad to its
 
 ### Remote (a paddle held, in a game too)
 
+The right paddle works only in the pad's default profile, with the profile light off. In profiles 1 to 3 the pad sends each paddle as A, B, X or Y: the right paddle then acts as B, a page back in Firefox.
+
 | Control | Action |
 |---|---|
 | D-pad up / down | Volume |

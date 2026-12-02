@@ -3,14 +3,15 @@ let
   # Queues the audio of a YouTube URL, or of the first search hit, into MPD
   mpc-yt = pkgs.writeShellApplication {
     name = "mpc-yt";
-    runtimeInputs = [ pkgs.yt-dlp pkgs.mpc ];
+    runtimeInputs = [ pkgs.mpc ];
     text = ''
       query="$*"
       case "$query" in
         http://* | https://*) ;;
         *) query="ytsearch1:$query" ;;
       esac
-      yt-dlp --no-playlist -f bestaudio --print title --print urls "$query" | {
+      # Fetched on first use, it stays out of the image
+      nix run nixpkgs#yt-dlp -- --no-playlist -f bestaudio --print title --print urls "$query" | {
         read -r title
         read -r url
         mpc -q add "$url"
@@ -20,6 +21,16 @@ let
   };
 in
 {
+  # The module has no package option, and the default build brings Samba, NFS and more into the image.
+  # The library is MP3 and FLAC; `mpc-yt` queues YouTube streams, which only FFmpeg decodes
+  nixpkgs.overlays = [
+    (_: prev: {
+      mpd = prev.mpd.override {
+        features = [ "curl" "ffmpeg" "flac" "mpg123" "id3tag" "pcre" "libsamplerate" "systemd" "io_uring" ];
+      };
+    })
+  ];
+
   # MPD plays the library into Snapcast, which streams it to the snapclients on the network
   services.mpd = {
     enable = true;
@@ -57,5 +68,5 @@ in
   users.users.snapserver = { isSystemUser = true; group = "snapserver"; };
   users.groups.snapserver = { };
 
-  environment.systemPackages = [ pkgs.mpc pkgs.yt-dlp mpc-yt ];
+  environment.systemPackages = [ pkgs.mpc mpc-yt ];
 }

@@ -18,9 +18,9 @@ in
   # openrgb 1.0rc2+ (26.05, still broken in 1.0rc3.1) regressed the client
   # `-z`/`--size` CLI parser (any `-z` -> "Invalid option"), so the Corsair zone
   # sizes can't be set and its LEDs stay dark. Pin openrgb to 25.11's 0.9
-  # (server + client) until fixed.
+  # (server + client), built with this nixpkgs, until fixed.
   nixpkgs.overlays = [
-    (_: prev: { openrgb = inputs.nixpkgs-2511.legacyPackages.${prev.stdenv.hostPlatform.system}.openrgb; })
+    (_: prev: { openrgb = prev.callPackage "${inputs.nixpkgs-2511}/pkgs/by-name/op/openrgb/package.nix" { }; })
   ];
 
   age.rekey = {
@@ -131,6 +131,20 @@ in
       inherit user;
     };
   };
+
+  # This machine's firmware only, as the full set does not fit the 4 GiB image.
+  # A new device needs its files here; the kernel log names a missing one
+  hardware.enableRedistributableFirmware = lib.mkForce false;
+  hardware.cpu.amd.updateMicrocode = true;
+  hardware.wirelessRegulatoryDatabase = true;
+  hardware.firmware = [
+    (pkgs.runCommand "vladof-firmware" { } ''
+      cd ${pkgs.linux-firmware}/lib/firmware
+      mkdir -p $out/lib/firmware
+      # Radeon RX 6700, Intel AX210 Wi-Fi and Bluetooth
+      cp -rL --no-preserve=mode --parents amdgpu iwlwifi-ty-a0-gf-a0* intel/ibt-0041-0041.* $out/lib/firmware
+    '')
+  ];
 
   # The couch session turns the pad into a keyboard and mouse through uinput
   hardware.uinput.enable = true;

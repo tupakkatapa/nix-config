@@ -1,45 +1,17 @@
 { lib
-, stdenv
-, makeWrapper
-, coreutils
-, gnugrep
-, gawk
-, bc
+, writers
 , nix
 }:
 
-stdenv.mkDerivation {
-  pname = "fat-nix-deps";
-  version = "0.2.0";
-
-  src = ./.;
-
-  nativeBuildInputs = [ makeWrapper ];
-
-  installPhase = ''
-    mkdir -p $out/bin
-    cp fat-nix-deps.sh $out/bin/fat-nix-deps
-    chmod +x $out/bin/fat-nix-deps
-
-    wrapProgram $out/bin/fat-nix-deps \
-      --prefix PATH : ${lib.makeBinPath [
-        coreutils
-        gnugrep
-        gawk
-        bc
-        nix
-      ]}
-  '';
-
-  meta = with lib; {
-    description = "Find large dependencies in NixOS closures";
-    longDescription = ''
-      Automated tool to analyze NixOS package closures and list all large
-      dependencies with their dependency chains. Helps optimize closure size
-      and identify candidates for package overrides or runtime-modules.
-    '';
-    license = licenses.mit;
-    maintainers = [ ];
-    platforms = platforms.linux;
+(writers.writePython3Bin "fat-nix-deps"
+  {
+    makeWrapperArgs = [ "--prefix" "PATH" ":" (lib.makeBinPath [ nix ]) ];
+  }
+  (builtins.readFile ./fat-nix-deps.py)).overrideAttrs {
+  meta = {
+    description = "Find what makes a NixOS closure large, and what removing each part frees";
+    license = lib.licenses.mit;
+    platforms = lib.platforms.linux;
+    mainProgram = "fat-nix-deps";
   };
 }
