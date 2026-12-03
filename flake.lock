@@ -1050,11 +1050,11 @@
         "treefmt-nix": "treefmt-nix_3"
       },
       "locked": {
-        "lastModified": 1796248459,
-        "narHash": "sha256-k69F2oNqaYOmn9lP7IMoTCou9TQG9RIGxHLcHlDHDq4=",
+        "lastModified": 1796338518,
+        "narHash": "sha256-X47VZY4LXiwP4bYykO8kEZgfF/HrzsEF3H083AcybBs=",
         "owner": "tupakkatapa",
         "repo": "herdr-matrix",
-        "rev": "ff5f15e1921193ebe426e5af5ee82db20144e896",
+        "rev": "daba107d9f6500a03e08d02724293117a6f98876",
         "type": "github"
       },
       "original": {

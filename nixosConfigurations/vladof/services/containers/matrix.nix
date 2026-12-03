@@ -64,6 +64,7 @@ in
           address = [ "0.0.0.0" ];
           port = [ containerConfig.matrix.port ];
           appservice_dir = "/run/tuwunel/appservices";
+          client.sync.timeout_min = 0;
           well_known.rtc_transports = [{ type = "livekit"; livekit_service_url = containerConfig.matrix.livekitServiceUrl; }];
           # Tokens come from TUWUNEL_APPSERVICE__DOUBLEPUPPET__{AS,HS}_TOKEN
           appservice.doublepuppet = {
